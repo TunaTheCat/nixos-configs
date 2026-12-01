@@ -28,6 +28,9 @@
       # Default PDF viewer; also the LaTeX preview (texlab forward search).
       programs.zathura.enable = true;
 
+      # Default video player.
+      programs.mpv.enable = true;
+
       home.packages = with pkgs; [
         slack
         teams-for-linux
@@ -73,6 +76,7 @@
         defaultApplications =
           let
             loupe = "org.gnome.Loupe.desktop";
+            mpv = "mpv.desktop";
           in
           {
             "image/png" = loupe;
@@ -83,6 +87,10 @@
             "image/tiff" = loupe;
             "image/svg+xml" = loupe;
             "image/avif" = loupe;
+            "video/mp4" = mpv;
+            "video/x-matroska" = mpv;
+            "video/webm" = mpv;
+            "video/quicktime" = mpv;
             "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
           };
       };
